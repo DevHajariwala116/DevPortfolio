@@ -1,0 +1,904 @@
+
+/* ==========================================
+   FUTURISTIC 3D PROJECT CARDS
+========================================== */
+
+.site .project-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    perspective: 1600px;
+    align-items: stretch;
+}
+
+/* ==========================================
+   PROJECT CARD
+========================================== */
+
+.site .project-card {
+    position: relative;
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        145deg,
+        #17182a,
+        #0c0d18
+    );
+
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+    overflow: hidden;
+
+    text-decoration: none !important;
+    transform-style: preserve-3d;
+
+    transition:
+        transform .55s cubic-bezier(.2,.75,.25,1),
+        border-color .55s,
+        box-shadow .55s;
+}
+
+/* ==========================================
+   3D HOVER
+========================================== */
+
+.site .project-card:hover {
+    transform:
+        translateY(-12px)
+        rotateX(3deg)
+        rotateY(-3deg)
+        scale(1.015);
+
+    border-color: #6df8f5;
+
+    box-shadow:
+        0 30px 70px #00000088,
+        0 0 35px #6df8f525,
+        0 0 60px #aa83ff20;
+}
+
+/* ==========================================
+   ANIMATED NEON BORDER
+========================================== */
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #aa83ff,
+        #6df8f5,
+        transparent
+    );
+
+    background-size: 200% 100%;
+
+    animation:
+        project-border-flow 3s linear infinite;
+
+    opacity: .35;
+    pointer-events: none;
+    z-index: 10;
+
+    transition: opacity .4s;
+}
+
+.project-card:hover::after {
+    opacity: 1;
+}
+
+@keyframes project-border-flow {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* ==========================================
+   PROJECT VISUAL
+========================================== */
+
+.site .project-visual {
+    position: relative;
+    display: block !important;
+
+    width: 100%;
+    aspect-ratio: 16 / 10;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ==========================================
+   PROJECT IMAGE
+========================================== */
+
+.project-image {
+    position: absolute !important;
+    inset: 0;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transform: scale(1.02);
+
+    filter:
+        brightness(.9)
+        saturate(.95);
+
+    transition:
+        transform .85s cubic-bezier(.2,.75,.25,1),
+        filter .65s;
+
+    z-index: 1;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.12);
+
+    filter:
+        brightness(1.1)
+        saturate(1.15);
+}
+
+/* ==========================================
+   IMAGE FALLBACK
+========================================== */
+
+.project-fallback {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    overflow: hidden;
+}
+
+.project-fallback .art-word {
+    position: relative;
+
+    font-size: clamp(32px, 6vw, 85px);
+    font-weight: 900;
+    color: #ffffff;
+
+    z-index: 1;
+
+    animation:
+        fallback-float 5s ease-in-out infinite;
+}
+
+.project-fallback .art-orbit {
+    animation:
+        fallback-orbit 9s linear infinite;
+}
+
+@keyframes fallback-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes fallback-orbit {
+    from {
+        transform: rotateX(55deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateX(55deg) rotateZ(360deg);
+    }
+}
+
+/* ==========================================
+   DARK IMAGE OVERLAY
+========================================== */
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        #08091255 0%,
+        transparent 40%,
+        #080912aa 100%
+    );
+
+    z-index: 2;
+    pointer-events: none;
+
+    transition: opacity .5s;
+}
+
+.project-card:hover .project-overlay {
+    opacity: .5;
+}
+
+/* ==========================================
+   FUTURISTIC ANIMATED GRID
+========================================== */
+
+.project-image-grid {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            #6df8f520 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #6df8f520 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 3;
+
+    transition: opacity .5s;
+}
+
+.project-card:hover .project-image-grid {
+    opacity: .8;
+
+    animation:
+        project-grid-move 4s linear infinite;
+}
+
+@keyframes project-grid-move {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 35px 35px;
+    }
+}
+
+/* ==========================================
+   CINEMATIC SHINE
+========================================== */
+
+.project-shine {
+    position: absolute;
+
+    top: -60%;
+    left: -100%;
+
+    width: 45%;
+    height: 220%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff40,
+        transparent
+    );
+
+    transform: rotate(25deg);
+
+    pointer-events: none;
+    z-index: 4;
+}
+
+.project-card:hover .project-shine {
+    animation:
+        project-shine-move 1s ease-out;
+}
+
+@keyframes project-shine-move {
+    from {
+        left: -100%;
+    }
+
+    to {
+        left: 160%;
+    }
+}
+
+/* ==========================================
+   PROJECT CATEGORY BADGE
+========================================== */
+
+.project-badge {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    padding: 8px 14px;
+
+    border: 1px solid #ffffff35;
+    border-radius: 100px;
+
+    background: #080912aa;
+    backdrop-filter: blur(12px);
+
+    color: #ffffff;
+
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    z-index: 5;
+
+    transition:
+        border-color .4s,
+        color .4s;
+}
+
+.project-card:hover .project-badge {
+    color: #6df8f5;
+    border-color: #6df8f5;
+}
+
+/* ==========================================
+   PROJECT NUMBER
+========================================== */
+
+.project-number {
+    position: absolute;
+
+    bottom: 16px;
+    right: 16px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+
+    background: #080912aa;
+    backdrop-filter: blur(12px);
+
+    color: #6df8f5;
+
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    z-index: 5;
+}
+
+/* ==========================================
+   FLOATING ARROW
+========================================== */
+
+.project-arrow {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    background: #6df8f5;
+    color: #080912;
+
+    border-radius: 50%;
+
+    font-size: 25px;
+    font-weight: 600;
+
+    opacity: 0;
+
+    transform:
+        translate(-15px, 15px)
+        scale(.6);
+
+    transition:
+        opacity .4s,
+        transform .5s cubic-bezier(.2,.8,.2,1);
+
+    z-index: 6;
+}
+
+.project-card:hover .project-arrow,
+.project-card:focus-visible .project-arrow {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+/* ==========================================
+   PROJECT CARD CONTENT
+========================================== */
+
+.site .card-body {
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #171827,
+        #10111d
+    );
+}
+
+.card-body .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 1.7;
+}
+
+.site .card-title {
+    font-size: clamp(24px, 3vw, 36px) !important;
+    font-weight: 700 !important;
+
+    letter-spacing: -1px;
+    margin: 12px 0 !important;
+
+    color: #ffffff !important;
+
+    transition: color .4s;
+}
+
+.project-card:hover .card-title {
+    color: #6df8f5 !important;
+}
+
+.card-body .muted {
+    color: #a6a8bd;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   EXPLORE PROJECT BUTTON
+========================================== */
+
+.project-action {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    width: fit-content;
+    margin-top: auto;
+
+    padding-top: 12px;
+
+    color: #6df8f5;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.action-arrow {
+    transition: transform .4s;
+}
+
+.project-card:hover .action-arrow {
+    transform: translate(6px, -4px);
+}
+
+/* ==========================================
+   PROJECT ENTRY ANIMATION
+========================================== */
+
+.animated-project {
+    animation:
+        project-reveal .8s ease-out
+        var(--card-delay, 0s) backwards;
+}
+
+@keyframes project-reveal {
+    from {
+        opacity: 0;
+        translate: 0 45px;
+        scale: .96;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+/* ==========================================
+   SCROLL REVEAL
+========================================== */
+
+@supports (animation-timeline: view()) {
+
+    .animated-project {
+        animation:
+            project-scroll-reveal linear both;
+
+        animation-timeline: view();
+
+        animation-range:
+            entry 0% entry 35%;
+    }
+}
+
+@keyframes project-scroll-reveal {
+    from {
+        opacity: 0;
+        translate: 0 55px;
+        scale: .95;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+/* ==========================================
+   PROJECT DETAIL PAGE
+========================================== */
+
+.detail .project-visual {
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    margin: 40px 0;
+
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+
+    background-color: #10111d;
+
+    box-shadow: 0 20px 80px #00000055;
+}
+
+.detail .project-image {
+    object-fit: contain;
+
+    transform: none;
+    filter: none;
+}
+
+.detail .project-arrow {
+    display: none;
+}
+
+/* ==========================================
+   SKILL CARD ANIMATION
+========================================== */
+
+.skill,
+.stat {
+    transition:
+        transform .4s,
+        border-color .4s,
+        box-shadow .4s;
+}
+
+.skill:hover,
+.stat:hover {
+    transform: translateY(-6px);
+
+    border-color: #6df8f580;
+
+    box-shadow:
+        0 10px 30px #6df8f512;
+}
+
+/* ==========================================
+   BUTTON ANIMATION
+========================================== */
+
+.primary,
+.pill {
+    position: relative;
+    overflow: hidden;
+}
+
+.primary::after,
+.pill::after {
+    content: "";
+
+    position: absolute;
+    top: -50%;
+    left: -100%;
+
+    width: 40%;
+    height: 200%;
+
+    background: #ffffff30;
+
+    transform: rotate(25deg);
+
+    pointer-events: none;
+}
+
+.primary:hover::after,
+.pill:hover::after {
+    animation:
+        project-shine-move .8s ease-out;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .site .project-grid {
+        gap: 22px;
+    }
+
+    .site .card-body {
+        padding: 22px;
+    }
+
+    .site .card-title {
+        font-size: 26px !important;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .site .project-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .site .project-card {
+        border-radius: 18px;
+    }
+
+    .site .card-body {
+        padding: 22px;
+    }
+
+    .site .project-visual {
+        aspect-ratio: 16 / 10;
+    }
+
+    .project-arrow {
+        width: 38px;
+        height: 38px;
+
+        font-size: 19px;
+
+        opacity: 1;
+        transform: none;
+    }
+
+    .project-number {
+        font-size: 9px;
+    }
+}
+
+/* ==========================================
+   TOUCH DEVICES
+========================================== */
+
+@media (hover: none) {
+
+    .site .project-card:hover {
+        transform: none;
+    }
+
+    .project-arrow {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animated-project,
+    .project-card::after,
+    .project-shine,
+    .project-image-grid,
+    .project-fallback .art-word,
+    .project-fallback .art-orbit,
+    .primary::after,
+    .pill::after {
+        animation: none !important;
+    }
+
+    .animated-project {
+        opacity: 1;
+        translate: none;
+        scale: 1;
+    }
+
+    .project-card,
+    .project-image,
+    .project-arrow,
+    .skill,
+    .stat {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================
+   FINAL PROJECT OPTIMIZATION
+========================================== */
+
+.site .project-card {
+    color: #f5f6ff !important;
+    text-decoration: none !important;
+}
+
+.site .project-visual {
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* PROJECT DETAIL IMAGE */
+
+.site .detail .project-visual {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    background: #10111d;
+}
+
+.site .detail .project-image {
+    object-fit: contain;
+    transform: none;
+    filter: none;
+}
+
+.detail .project-overlay {
+    opacity: 0.25;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.project-card:focus-visible {
+    outline: 2px solid #6df8f5;
+    outline-offset: 5px;
+    border-color: #6df8f5;
+
+    box-shadow:
+        0 0 25px #6df8f530,
+        0 15px 40px #00000055;
+}
+
+.project-card:focus-visible .project-arrow {
+    opacity: 1;
+    transform: none;
+}
+
+/* PROJECT CARD LAYER */
+
+.project-card:hover,
+.project-card:focus-visible {
+    z-index: 5;
+}
+
+/* PROJECT IMAGE PERFORMANCE */
+
+.project-image {
+    backface-visibility: hidden;
+}
+
+.project-card:hover .project-image {
+    will-change: transform;
+}
+
+/* FALLBACK TEXT */
+
+.project-fallback .art-word {
+    max-width: 90%;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 600px) {
+
+    .site .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .site .project-card {
+        min-width: 0;
+    }
+
+    .site .detail .project-visual {
+        aspect-ratio: 16 / 9;
+    }
+
+    .project-badge {
+        top: 12px;
+        left: 12px;
+        padding: 6px 10px;
+        font-size: 9px;
+    }
+
+    .project-arrow {
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* TOUCH DEVICE OPTIMIZATION */
+
+@media (hover: none) {
+
+    .site .project-card:hover {
+        transform: none;
+    }
+
+    .project-card:hover .project-image {
+        transform: scale(1.02);
+    }
+
+    .project-card:hover .project-shine,
+    .project-card:hover .project-image-grid {
+        animation: none;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animated-project {
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+    }
+
+    .project-card:hover,
+    .skill:hover,
+    .stat:hover,
+    .primary:hover,
+    .pill:hover,
+    .action-arrow {
+        transform: none !important;
+        transition: none !important;
+    }
+}

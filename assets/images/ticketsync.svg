@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">TicketSync operations dashboard</title>
+  <desc id="desc">Ticket sales, point-of-sale data, and support automation in one interface.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101c29"/><stop offset="1" stop-color="#090d18"/></linearGradient>
+    <linearGradient id="cyan"><stop stop-color="#53f0db"/><stop offset="1" stop-color="#70a9ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#47e9d4" stop-opacity=".2"/><stop offset="1" stop-color="#47e9d4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/><circle cx="850" cy="280" r="390" fill="url(#glow)"/>
+  <g stroke="#a9c5d5" stroke-opacity=".07"><path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200"/><path d="M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/></g>
+  <text x="82" y="87" fill="#ecf8ff" font-size="22" font-family="Arial,sans-serif" font-weight="700">TICKETSYNC</text><text x="82" y="116" fill="#8da8bb" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">ERP × POINT OF SALE</text>
+  <rect x="80" y="155" width="1040" height="525" rx="26" fill="#0b121d" stroke="#89a8bd" stroke-opacity=".25"/>
+  <rect x="80" y="155" width="228" height="525" rx="26" fill="#111c29"/><path d="M308 155v525" stroke="#8da8bb" stroke-opacity=".15"/>
+  <text x="112" y="215" fill="#71899d" font-size="12" font-family="Arial,sans-serif" letter-spacing="2">WORKSPACE</text>
+  <rect x="103" y="239" width="181" height="46" rx="12" fill="#1c343d"/><circle cx="128" cy="262" r="6" fill="#55ead5"/><text x="147" y="267" fill="#e9f8f6" font-size="15" font-family="Arial,sans-serif">Overview</text>
+  <text x="127" y="324" fill="#9bb0bf" font-size="14" font-family="Arial,sans-serif">Ticket orders</text><text x="127" y="369" fill="#9bb0bf" font-size="14" font-family="Arial,sans-serif">POS locations</text><text x="127" y="414" fill="#9bb0bf" font-size="14" font-family="Arial,sans-serif">Sync activity</text><text x="127" y="459" fill="#9bb0bf" font-size="14" font-family="Arial,sans-serif">Automation</text>
+  <text x="355" y="215" fill="#eff8ff" font-size="26" font-family="Arial,sans-serif" font-weight="700">Operations overview</text><text x="355" y="244" fill="#8098a9" font-size="14" font-family="Arial,sans-serif">Sales and integrations at a glance</text>
+  <rect x="355" y="270" width="210" height="116" rx="16" fill="#142331" stroke="#89a8bd" stroke-opacity=".16"/><text x="380" y="305" fill="#89a0b0" font-size="13" font-family="Arial,sans-serif">TICKETS SYNCED</text><text x="380" y="351" fill="#f1f8fc" font-size="34" font-family="Arial,sans-serif" font-weight="700">1,284</text><text x="500" y="351" fill="#55ead5" font-size="13" font-family="Arial,sans-serif">+12.8%</text>
+  <rect x="584" y="270" width="210" height="116" rx="16" fill="#142331" stroke="#89a8bd" stroke-opacity=".16"/><text x="609" y="305" fill="#89a0b0" font-size="13" font-family="Arial,sans-serif">ACTIVE VENUES</text><text x="609" y="351" fill="#f1f8fc" font-size="34" font-family="Arial,sans-serif" font-weight="700">24</text><circle cx="749" cy="342" r="6" fill="#55ead5"/>
+  <rect x="813" y="270" width="270" height="116" rx="16" fill="#142331" stroke="#89a8bd" stroke-opacity=".16"/><text x="838" y="305" fill="#89a0b0" font-size="13" font-family="Arial,sans-serif">INTEGRATION HEALTH</text><text x="838" y="351" fill="#55ead5" font-size="28" font-family="Arial,sans-serif" font-weight="700">All systems live</text>
+  <rect x="355" y="410" width="438" height="225" rx="17" fill="#111d29" stroke="#89a8bd" stroke-opacity=".16"/><text x="382" y="450" fill="#eaf4fb" font-size="17" font-family="Arial,sans-serif" font-weight="700">Sales activity</text><text x="382" y="475" fill="#8298a9" font-size="12" font-family="Arial,sans-serif">ORDERS / LAST 7 DAYS</text>
+  <g stroke="#8ca3b5" stroke-opacity=".12"><path d="M382 520h380M382 562h380M382 604h380"/></g>
+  <path d="M390 589l51-26 52 11 52-46 51 18 52-39 52 12 57-40" fill="none" stroke="url(#cyan)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="813" y="410" width="270" height="225" rx="17" fill="#111d29" stroke="#89a8bd" stroke-opacity=".16"/><text x="840" y="450" fill="#eaf4fb" font-size="17" font-family="Arial,sans-serif" font-weight="700">Recent syncs</text>
+  <g font-family="Arial,sans-serif"><circle cx="848" cy="492" r="5" fill="#55ead5"/><text x="865" y="497" fill="#d6e4ec" font-size="13">Downtown POS</text><text x="1045" y="497" text-anchor="end" fill="#7f9aab" font-size="12">Just now</text><circle cx="848" cy="536" r="5" fill="#55ead5"/><text x="865" y="541" fill="#d6e4ec" font-size="13">Online tickets</text><text x="1045" y="541" text-anchor="end" fill="#7f9aab" font-size="12">2 min</text><circle cx="848" cy="580" r="5" fill="#f4bd70"/><text x="865" y="585" fill="#d6e4ec" font-size="13">Westside POS</text><text x="1045" y="585" text-anchor="end" fill="#7f9aab" font-size="12">Queued</text></g>
+</svg>

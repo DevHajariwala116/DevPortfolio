@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Traffic violation computer vision</title>
+  <desc id="desc">A smart roadside camera identifies a vehicle and marks a possible traffic violation.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182439"/><stop offset="1" stop-color="#101523"/></linearGradient>
+    <linearGradient id="road" x2="0" y2="1"><stop stop-color="#232c3a"/><stop offset="1" stop-color="#111720"/></linearGradient>
+    <radialGradient id="redglow"><stop stop-color="#ff4f67" stop-opacity=".25"/><stop offset="1" stop-color="#ff4f67" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#8bc7dc"/><stop offset="1" stop-color="#344862"/></linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="#0a0e17"/><rect width="1200" height="450" fill="url(#sky)"/><circle cx="830" cy="250" r="320" fill="url(#redglow)"/>
+  <path d="M0 450l340-65h520l340 65v300H0z" fill="url(#road)"/>
+  <path d="M525 450l-105 300M675 450l105 300" stroke="#657180" stroke-opacity=".35" stroke-width="4"/>
+  <path d="M592 502h17v63h-17zm-6 100h29v68h-29z" fill="#cbd3da" fill-opacity=".6"/>
+  <path d="M0 450h1200" stroke="#8e9ba8" stroke-opacity=".3" stroke-width="3"/>
+  <g opacity=".5" stroke="#bfd3df"><path d="M110 225v225m95-273v273m890-235v235m-96-270v270" stroke-width="5"/><path d="M90 224h145m-10-47h-115m850 72h150m-20-54h-110" stroke-width="4"/></g>
+  <rect x="78" y="64" width="1044" height="82" rx="17" fill="#0b111c" fill-opacity=".86" stroke="#91a8ba" stroke-opacity=".22"/>
+  <circle cx="119" cy="105" r="14" fill="#f04d69"/><circle cx="119" cy="105" r="5" fill="#fff"/><text x="151" y="100" fill="#e8f1f7" font-size="17" font-family="Arial,sans-serif" font-weight="700">VISION / TRAFFIC MONITOR</text><text x="151" y="124" fill="#8ca1b1" font-size="12" font-family="Arial,sans-serif" letter-spacing="1">CAMERA 04 · NORTHBOUND</text>
+  <text x="1018" y="111" text-anchor="end" fill="#f0808f" font-size="13" font-family="Arial,sans-serif" letter-spacing="1">LIVE DETECTION</text>
+  <g transform="translate(367 345)">
+    <path d="M42 129l28-75c8-19 24-31 46-34l172-9c24-1 44 12 54 34l29 73 18 23v70H24v-70z" fill="#d7e2e8" fill-opacity=".92"/>
+    <path d="M94 61l18-39c4-8 11-13 22-14l148-8c11 0 20 6 25 15l21 39z" fill="url(#glass)"/>
+    <path d="M55 120h314M88 165h249" stroke="#475969" stroke-opacity=".45" stroke-width="4"/>
+    <circle cx="97" cy="218" r="29" fill="#121923" stroke="#73818c" stroke-width="8"/><circle cx="97" cy="218" r="9" fill="#a7b3bb"/>
+    <circle cx="321" cy="218" r="29" fill="#121923" stroke="#73818c" stroke-width="8"/><circle cx="321" cy="218" r="9" fill="#a7b3bb"/>
+  </g>
+  <path d="M379 317h399v281H379z" fill="none" stroke="#ff5d73" stroke-width="4" stroke-dasharray="12 8"/>
+  <rect x="379" y="276" width="255" height="38" rx="9" fill="#ff5d73"/><text x="397" y="301" fill="#fff" font-size="14" font-family="Arial,sans-serif" font-weight="700">VEHICLE DETECTED · 96.8%</text>
+  <rect x="837" y="383" width="258" height="183" rx="17" fill="#0b111b" fill-opacity=".93" stroke="#ff7485" stroke-opacity=".55"/>
+  <text x="866" y="424" fill="#f1f4f8" font-size="16" font-family="Arial,sans-serif" font-weight="700">Potential violation</text><text x="866" y="462" fill="#ff7c8b" font-size="25" font-family="Arial,sans-serif" font-weight="700">No helmet</text>
+  <path d="M866 482h197" stroke="#738394" stroke-opacity=".26"/><text x="866" y="516" fill="#8496a7" font-size="13" font-family="Arial,sans-serif">PLATE</text><text x="1038" y="516" text-anchor="end" fill="#dbe5ed" font-size="15" font-family="monospace">GJ 01 AB 4821</text><text x="866" y="545" fill="#8496a7" font-size="12" font-family="Arial,sans-serif">REVIEW REQUIRED</text>
+  <g fill="#edf5fa"><circle cx="215" cy="600" r="3"/><circle cx="270" cy="620" r="2"/><circle cx="987" cy="650" r="3"/><circle cx="1061" cy="605" r="2"/></g>
+</svg>

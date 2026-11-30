@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">OneSaaS IDX integration dashboard</title>
+  <desc id="desc">Commerce orders flowing into a connected accounting ledger.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b2c"/><stop offset="1" stop-color="#080c16"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#48eadc"/><stop offset="1" stop-color="#648dff"/></linearGradient>
+    <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#18263a"/><stop offset="1" stop-color="#101827"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#35e4d1" stop-opacity=".24"/><stop offset="1" stop-color="#35e4d1" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="950" cy="170" r="340" fill="url(#glow)"/>
+  <g stroke="#91b7d9" stroke-opacity=".07"><path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200"/><path d="M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/></g>
+  <rect x="78" y="72" width="1044" height="606" rx="28" fill="#080d17" stroke="#7186a5" stroke-opacity=".28"/>
+  <path d="M78 132h1044" stroke="#7186a5" stroke-opacity=".25"/>
+  <circle cx="111" cy="102" r="7" fill="#ff6c78"/><circle cx="135" cy="102" r="7" fill="#ffc85b"/><circle cx="159" cy="102" r="7" fill="#56e0c4"/>
+  <text x="192" y="108" fill="#dbe8f7" font-size="18" font-family="Arial,sans-serif" font-weight="700">IDX / EVENT BRIDGE</text>
+  <text x="1020" y="108" fill="#56e0c4" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">LIVE SYNC</text>
+  <text x="126" y="183" fill="#8095ad" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">COMMERCE</text>
+  <text x="775" y="183" fill="#8095ad" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">ACCOUNTING</text>
+  <rect x="126" y="205" width="380" height="350" rx="18" fill="url(#panel)" stroke="#7792b0" stroke-opacity=".2"/>
+  <text x="158" y="250" fill="#eff6ff" font-size="23" font-family="Arial,sans-serif" font-weight="700">Recent orders</text>
+  <text x="158" y="286" fill="#7890aa" font-size="13" font-family="Arial,sans-serif">ORDER</text><text x="390" y="286" fill="#7890aa" font-size="13" font-family="Arial,sans-serif">STATUS</text>
+  <g font-family="Arial,sans-serif" font-size="16"><text x="158" y="337" fill="#dce8f4">#ORD-8042</text><text x="390" y="337" fill="#5be0c1">Posted</text><text x="158" y="395" fill="#dce8f4">#ORD-8041</text><text x="390" y="395" fill="#5be0c1">Posted</text><text x="158" y="453" fill="#dce8f4">#ORD-8039</text><text x="390" y="453" fill="#f3bd68">Queued</text></g>
+  <g stroke="#fff" stroke-opacity=".08"><path d="M154 360h324M154 418h324M154 476h324"/></g>
+  <rect x="154" y="499" width="324" height="36" rx="10" fill="#21374a"/><text x="174" y="522" fill="#a8c3d6" font-size="13" font-family="Arial,sans-serif">3 records processed</text>
+  <path d="M526 366h127c60 0 60-80 120-80" fill="none" stroke="url(#accent)" stroke-width="4" stroke-dasharray="8 10"/>
+  <circle cx="526" cy="366" r="7" fill="#4be4d2"/><circle cx="773" cy="286" r="7" fill="#678eff"/>
+  <rect x="574" y="335" width="143" height="62" rx="16" fill="#132a32" stroke="#4be4d2" stroke-opacity=".55"/>
+  <text x="645" y="361" text-anchor="middle" fill="#4be4d2" font-size="13" font-family="Arial,sans-serif" letter-spacing="1">TRANSFORM</text><text x="645" y="381" text-anchor="middle" fill="#b7c9d4" font-size="12" font-family="Arial,sans-serif">validate · map · sync</text>
+  <rect x="773" y="205" width="270" height="350" rx="18" fill="url(#panel)" stroke="#7792b0" stroke-opacity=".2"/>
+  <rect x="812" y="247" width="68" height="68" rx="18" fill="#173943"/><path d="M829 281h34m-17-17v34" stroke="#56e0d1" stroke-width="4" stroke-linecap="round"/>
+  <text x="900" y="271" fill="#eff6ff" font-size="19" font-family="Arial,sans-serif" font-weight="700">Ledger</text><text x="900" y="296" fill="#7f9aaf" font-size="13" font-family="Arial,sans-serif">Connected</text>
+  <text x="812" y="373" fill="#7f9aaf" font-size="13" font-family="Arial,sans-serif" letter-spacing="1">TODAY'S SYNC</text><text x="812" y="423" fill="#eff6ff" font-size="42" font-family="Arial,sans-serif" font-weight="700">248</text><text x="812" y="450" fill="#56e0c4" font-size="14" font-family="Arial,sans-serif">records delivered</text>
+  <path d="M812 510l27-19 25 8 27-32 26 10 31-37 34 8 30-28" fill="none" stroke="#56e0c4" stroke-width="3"/><path d="M812 510l27-19 25 8 27-32 26 10 31-37 34 8 30-28v42H812z" fill="#56e0c4" fill-opacity=".08"/>
+</svg>

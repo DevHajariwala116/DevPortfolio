@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">AI bus booking and route planner</title>
+  <desc id="desc">An interactive route map with live seat availability and demand insights.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101d32"/><stop offset="1" stop-color="#090d19"/></linearGradient>
+    <linearGradient id="route"><stop stop-color="#66e6d5"/><stop offset="1" stop-color="#7c9dff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#537dff" stop-opacity=".25"/><stop offset="1" stop-color="#537dff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/><circle cx="885" cy="350" r="420" fill="url(#glow)"/>
+  <g fill="none" stroke="#8aabd0" stroke-opacity=".08"><path d="M0 125h1200M0 250h1200M0 375h1200M0 500h1200M0 625h1200"/><path d="M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/></g>
+  <text x="82" y="91" fill="#f0f5ff" font-size="22" font-family="Arial,sans-serif" font-weight="700">WAYPOINT</text><text x="82" y="120" fill="#8fa4bf" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">SMART BUS BOOKING</text>
+  <rect x="80" y="157" width="1040" height="520" rx="26" fill="#0c1421" stroke="#89a6c8" stroke-opacity=".24"/>
+  <rect x="105" y="183" width="990" height="465" rx="19" fill="#101c2a"/>
+  <path d="M105 289c108-66 159-27 252 21s151 70 245 4 138-125 235-70 147 130 258 72M105 493c86-47 152-29 231 17s131 26 209-19 149-64 241-10 181 43 309-31M217 183c-21 92-10 145 37 208s51 141 26 257M437 183c-16 97 23 156 78 205s45 144 15 260M676 183c24 79 15 132-32 203s-31 171 30 262M921 183c-12 77-54 145-61 217s31 143 77 248" fill="none" stroke="#456179" stroke-opacity=".33" stroke-width="3"/>
+  <path d="M253 510c82-70 107-186 223-198s131 114 253 104 163-133 277-127" fill="none" stroke="url(#route)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 13"/>
+  <circle cx="253" cy="510" r="17" fill="#112d38" stroke="#66e6d5" stroke-width="4"/><circle cx="253" cy="510" r="5" fill="#66e6d5"/>
+  <circle cx="729" cy="416" r="15" fill="#17243d" stroke="#93a6ff" stroke-width="4"/><circle cx="729" cy="416" r="5" fill="#93a6ff"/>
+  <circle cx="1006" cy="289" r="17" fill="#332744" stroke="#cf9eff" stroke-width="4"/><circle cx="1006" cy="289" r="5" fill="#cf9eff"/>
+  <rect x="145" y="217" width="226" height="82" rx="15" fill="#111d2a" stroke="#68809a" stroke-opacity=".36"/><text x="168" y="248" fill="#8198ae" font-size="12" font-family="Arial,sans-serif" letter-spacing="1">DEPARTURE</text><text x="168" y="278" fill="#eff6ff" font-size="20" font-family="Arial,sans-serif" font-weight="700">Ahmedabad</text>
+  <rect x="822" y="486" width="225" height="82" rx="15" fill="#111d2a" stroke="#68809a" stroke-opacity=".36"/><text x="846" y="517" fill="#8198ae" font-size="12" font-family="Arial,sans-serif" letter-spacing="1">DESTINATION</text><text x="846" y="547" fill="#eff6ff" font-size="20" font-family="Arial,sans-serif" font-weight="700">Mumbai</text>
+  <rect x="709" y="195" width="328" height="170" rx="18" fill="#101a29" stroke="#88a4c0" stroke-opacity=".35"/>
+  <text x="738" y="233" fill="#dceafa" font-size="16" font-family="Arial,sans-serif" font-weight="700">Trip insights</text><text x="738" y="267" fill="#8198ae" font-size="13" font-family="Arial,sans-serif">LIVE SEAT AVAILABILITY</text>
+  <g><rect x="739" y="286" width="33" height="29" rx="7" fill="#43d9c0"/><rect x="779" y="286" width="33" height="29" rx="7" fill="#43d9c0"/><rect x="819" y="286" width="33" height="29" rx="7" fill="#43d9c0"/><rect x="859" y="286" width="33" height="29" rx="7" fill="#41536d"/><rect x="899" y="286" width="33" height="29" rx="7" fill="#43d9c0"/><rect x="939" y="286" width="33" height="29" rx="7" fill="#41536d"/></g>
+  <text x="738" y="341" fill="#a8bdd1" font-size="13" font-family="Arial,sans-serif">5 seats available</text>
+  <rect x="126" y="591" width="430" height="35" rx="12" fill="#101a29" stroke="#66809a" stroke-opacity=".3"/><circle cx="151" cy="608" r="6" fill="#54e1d0"/><text x="170" y="613" fill="#b9c9d8" font-size="13" font-family="Arial,sans-serif">Demand forecast: moderate · best fare ₹849</text>
+</svg>

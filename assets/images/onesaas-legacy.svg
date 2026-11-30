@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">OneSaaS Legacy workflow</title>
+  <desc id="desc">A business automation control panel links commerce, synchronization, and accounting systems.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17122d"/><stop offset="1" stop-color="#090b17"/></linearGradient>
+    <linearGradient id="violet"><stop stop-color="#b891ff"/><stop offset="1" stop-color="#6d8dff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#9d71ff" stop-opacity=".25"/><stop offset="1" stop-color="#9d71ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/><circle cx="890" cy="325" r="400" fill="url(#glow)"/>
+  <g fill="none" stroke="#c6b4ff" stroke-opacity=".08"><path d="M0 150h1200M0 300h1200M0 450h1200M0 600h1200"/><path d="M150 0v750M300 0v750M450 0v750M600 0v750M750 0v750M900 0v750M1050 0v750"/></g>
+  <text x="88" y="98" fill="#f4efff" font-size="22" font-family="Arial,sans-serif" font-weight="700">OneSaaS / LEGACY</text><text x="88" y="128" fill="#a89abd" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">BUSINESS AUTOMATION PLATFORM</text>
+  <rect x="82" y="169" width="1036" height="496" rx="25" fill="#100f20" stroke="#a594cb" stroke-opacity=".25"/>
+  <rect x="116" y="207" width="261" height="410" rx="18" fill="#1b1930" stroke="#aa94df" stroke-opacity=".25"/>
+  <text x="147" y="250" fill="#f2edff" font-size="20" font-family="Arial,sans-serif" font-weight="700">Workflow health</text><text x="147" y="278" fill="#958cac" font-size="13" font-family="Arial,sans-serif">Last 24 hours</text>
+  <circle cx="246" cy="389" r="73" fill="none" stroke="#2b2940" stroke-width="15"/><circle cx="246" cy="389" r="73" fill="none" stroke="url(#violet)" stroke-width="15" stroke-linecap="round" stroke-dasharray="395 460" transform="rotate(-90 246 389)"/>
+  <text x="246" y="386" text-anchor="middle" fill="#faf7ff" font-size="30" font-family="Arial,sans-serif" font-weight="700">98.4%</text><text x="246" y="410" text-anchor="middle" fill="#a59bb8" font-size="12" font-family="Arial,sans-serif">SUCCESS RATE</text>
+  <rect x="145" y="505" width="204" height="1" fill="#ffffff1c"/><text x="146" y="540" fill="#a69ab8" font-size="13" font-family="Arial,sans-serif">Queued jobs</text><text x="330" y="540" text-anchor="end" fill="#dcd2f1" font-size="15" font-family="Arial,sans-serif">12</text><text x="146" y="579" fill="#a69ab8" font-size="13" font-family="Arial,sans-serif">Connected apps</text><text x="330" y="579" text-anchor="end" fill="#b995ff" font-size="15" font-family="Arial,sans-serif">08</text>
+  <text x="424" y="236" fill="#a89abd" font-size="13" font-family="Arial,sans-serif" letter-spacing="2">CONNECTED SYSTEMS</text>
+  <path d="M514 366h424M514 523h424M630 366v157M822 366v157" fill="none" stroke="url(#violet)" stroke-opacity=".48" stroke-width="3" stroke-dasharray="7 8"/>
+  <g>
+    <rect x="425" y="293" width="178" height="144" rx="18" fill="#211e38" stroke="#8973bb" stroke-opacity=".55"/><rect x="455" y="323" width="48" height="48" rx="13" fill="#3c2d60"/><path d="M468 347h23m-11-11v23" stroke="#c4a4ff" stroke-width="3" stroke-linecap="round"/><text x="455" y="403" fill="#f1ecff" font-size="16" font-family="Arial,sans-serif" font-weight="700">Commerce</text><text x="455" y="423" fill="#9b91af" font-size="12" font-family="Arial,sans-serif">Orders · customers</text>
+    <rect x="715" y="293" width="178" height="144" rx="18" fill="#211e38" stroke="#8973bb" stroke-opacity=".55"/><rect x="745" y="323" width="48" height="48" rx="13" fill="#352b57"/><path d="M756 347h26m-13-13v26" stroke="#ad98f1" stroke-width="3" stroke-linecap="round"/><text x="745" y="403" fill="#f1ecff" font-size="16" font-family="Arial,sans-serif" font-weight="700">Sync engine</text><text x="745" y="423" fill="#9b91af" font-size="12" font-family="Arial,sans-serif">Rules · transforms</text>
+    <rect x="920" y="293" width="158" height="144" rx="18" fill="#211e38" stroke="#8973bb" stroke-opacity=".55"/><rect x="949" y="323" width="48" height="48" rx="13" fill="#27304e"/><path d="M960 357v-12l8-8 9 8v12m-14-2h10" fill="none" stroke="#8ca7ff" stroke-width="3" stroke-linecap="round"/><text x="949" y="403" fill="#f1ecff" font-size="16" font-family="Arial,sans-serif" font-weight="700">Ledger</text><text x="949" y="423" fill="#9b91af" font-size="12" font-family="Arial,sans-serif">Invoices · payments</text>
+    <rect x="530" y="480" width="178" height="88" rx="18" fill="#201c35" stroke="#7665a4" stroke-opacity=".55"/><path d="M560 522h30m-15-15v30" stroke="#b995ff" stroke-width="3" stroke-linecap="round"/><text x="610" y="520" fill="#e9e2f6" font-size="15" font-family="Arial,sans-serif" font-weight="700">Products</text><text x="610" y="541" fill="#9b91af" font-size="12" font-family="Arial,sans-serif">Catalog sync</text>
+    <rect x="755" y="480" width="178" height="88" rx="18" fill="#201c35" stroke="#7665a4" stroke-opacity=".55"/><circle cx="788" cy="524" r="13" fill="none" stroke="#a88bf2" stroke-width="3"/><path d="M788 516v9l6 4" fill="none" stroke="#a88bf2" stroke-width="2"/><text x="814" y="520" fill="#e9e2f6" font-size="15" font-family="Arial,sans-serif" font-weight="700">Scheduler</text><text x="814" y="541" fill="#9b91af" font-size="12" font-family="Arial,sans-serif">Background jobs</text>
+  </g>
+  <circle cx="630" cy="366" r="7" fill="#c19cff"/><circle cx="822" cy="523" r="7" fill="#879bff"/>
+</svg>
