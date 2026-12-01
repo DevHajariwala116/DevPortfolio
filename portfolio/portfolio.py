@@ -10,9 +10,6 @@ from .data import (
     EMAIL,
 )
 
-from .pixel_data import PIXEL_COUNT
-
-
 # ==========================================
 # PROJECT IMAGES
 # ==========================================
@@ -68,7 +65,7 @@ def nav():
 
     return rx.box(
 
-        link("DH / 26", "/", "logo"),
+        link("Dev Hajariwala", "/", "logo"),
 
         rx.box(
             link("Work", "/#work"),
@@ -99,21 +96,28 @@ def orbital():
 
             rx.box(class_name="avatar-floor"),
 
-            rx.box(
-                *[
-                    rx.box(class_name=f"pixel px{i}")
-                    for i in range(PIXEL_COUNT)
-                ],
+            rx.image(
+                src="/images/pixel-preview.png",
+                alt="Pixel-art portrait",
                 class_name="pixel-face",
             ),
 
             rx.box(
-                "DH / DIGITAL AVATAR",
+                *[
+                    rx.box(class_name="pixel-spark")
+                    for _ in range(12)
+                ],
+                class_name="pixel-sparks",
+                aria_hidden=True,
+            ),
+
+            rx.box(
+                "Dev Hajariwala / DIGITAL AVATAR",
                 class_name="avatar-tag",
             ),
 
             rx.box(
-                "HOVER TO DISPERSE",
+                "PIXEL ART / AMBIENT SHIMMER",
                 class_name="avatar-hint",
             ),
 
