@@ -16,6 +16,7 @@
 ========================================== */
 
 .site .project-card {
+    --card-ease-out: cubic-bezier(.22, 1, .36, 1);
     position: relative;
     display: flex !important;
     flex-direction: column;
@@ -36,9 +37,9 @@
     transform-style: preserve-3d;
 
     transition:
-        transform .55s cubic-bezier(.2,.75,.25,1),
-        border-color .55s,
-        box-shadow .55s;
+        transform .65s var(--card-ease-out),
+        border-color .65s var(--card-ease-out),
+        box-shadow .65s var(--card-ease-out);
 }
 
 /* ==========================================
@@ -46,12 +47,6 @@
 ========================================== */
 
 .site .project-card:hover {
-    transform:
-        translateY(-12px)
-        rotateX(3deg)
-        rotateY(-3deg)
-        scale(1.015);
-
     border-color: #6df8f5;
 
     box-shadow:
@@ -151,12 +146,16 @@
     z-index: 1;
 }
 
-.project-card:hover .project-image {
-    transform: scale(1.12);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-card .project-image {
+        transform: translateY(7%) scale(1.16);
+        transition: transform .55s cubic-bezier(.25, 1, .5, 1);
+    }
 
-    filter:
-        brightness(1.1)
-        saturate(1.15);
+    .project-card:is(:hover, :focus-visible) .project-image {
+        transform: translateY(-7%) scale(1.16);
+        transition: transform 1.15s linear;
+    }
 }
 
 /* ==========================================
@@ -517,20 +516,60 @@
 
 .animated-project {
     animation:
-        project-reveal .8s ease-out
-        var(--card-delay, 0s) backwards;
+        project-reveal .95s var(--card-ease-out)
+        calc(var(--card-delay, 0s) / 2) backwards;
+}
+
+.project-grid > .animated-project:nth-child(1) {
+    --reveal-offset: -16px 8px;
+}
+
+.project-grid > .animated-project:nth-child(2) {
+    --reveal-offset: 16px 8px;
+}
+
+.project-grid > .animated-project:nth-child(3) {
+    --reveal-offset: 0 0;
+    --reveal-scale: .96;
+}
+
+.project-grid > .animated-project:nth-child(4) {
+    --reveal-offset: 0 -12px;
+    --reveal-scale: 1.015;
+}
+
+.project-grid > .animated-project:nth-child(5) {
+    --reveal-offset: -10px 16px;
+    --reveal-rotation: -1.25deg;
+}
+
+.project-grid > .animated-project:nth-child(6) {
+    --reveal-offset: 10px 16px;
+    --reveal-rotation: 1.25deg;
+}
+
+.project-grid > .animated-project:nth-child(7) {
+    --reveal-offset: 0 14px;
+    --reveal-scale: .98;
+}
+
+.project-grid > .animated-project:nth-child(8) {
+    --reveal-offset: 0 -8px;
+    --reveal-scale: .985;
 }
 
 @keyframes project-reveal {
     from {
         opacity: 0;
-        translate: 0 45px;
-        scale: .96;
+        translate: var(--reveal-offset, 0 16px);
+        rotate: var(--reveal-rotation, 0deg);
+        scale: var(--reveal-scale, 1);
     }
 
     to {
         opacity: 1;
         translate: 0 0;
+        rotate: 0deg;
         scale: 1;
     }
 }
@@ -542,27 +581,11 @@
 @supports (animation-timeline: view()) {
 
     .animated-project {
-        animation:
-            project-scroll-reveal linear both;
-
+        animation: project-reveal var(--card-ease-out) both;
         animation-timeline: view();
 
         animation-range:
-            entry 0% entry 35%;
-    }
-}
-
-@keyframes project-scroll-reveal {
-    from {
-        opacity: 0;
-        translate: 0 55px;
-        scale: .95;
-    }
-
-    to {
-        opacity: 1;
-        translate: 0 0;
-        scale: 1;
+            entry 0% entry 55%;
     }
 }
 
@@ -819,10 +842,6 @@
 
 .project-image {
     backface-visibility: hidden;
-}
-
-.project-card:hover .project-image {
-    will-change: transform;
 }
 
 /* FALLBACK TEXT */
