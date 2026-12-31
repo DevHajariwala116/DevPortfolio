@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @keyframes sync { to { stroke-dashoffset: -140; } }
+    path[stroke="white"] { animation: sync 1.7s linear infinite; }
+  </style>
+  <defs>
+    <radialGradient id="bg" r="72%">
+      <stop stop-color="#60edbf" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#090b1b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#60edbf" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="#090b1b" d="M0 0H800V360H0Z"/>
+  <path fill="url(#bg)" d="M0 0H800V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H800V360H0Z"/>
+  <g fill="none" stroke="#60edbf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+    <g transform="translate(224 180)">
+    <rect x="-75" y="-75" width="150" height="150" rx="33" fill="#112b35"/>
+    <path d="M-36-20H36L42 40H-42Z M-17-10V-28A17 17 0 0 1 17-28V-10"/>
+    </g>
+    <g transform="translate(576 180)">
+    <rect x="-75" y="-75" width="150" height="150" rx="33" fill="#112b35"/>
+    <path d="M-40-15 0-41 40-15Z M-36 33H36 M-28-3V21 M0-3V21 M28-3V21"/>
+    </g>
+    <path d="M330 155H470L449 134 M470 205H330L351 226"/>
+    <path stroke="white" stroke-dasharray="16 124" d="M330 155H470M470 205H330">
+    </path>
+    </g>
+  </g>
+</svg>

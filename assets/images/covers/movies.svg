@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @keyframes film { to { stroke-dashoffset: -58; } }
+    @keyframes play { 50% { transform: scale(1.15); } }
+    g > path:last-child { animation: film 2.6s linear infinite; }
+    path[fill="white"] { transform-box: fill-box; transform-origin: center; animation: play 2.6s ease-in-out infinite; }
+  </style>
+  <defs>
+    <radialGradient id="bg" r="72%">
+      <stop stop-color="#eb89ff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#090b1b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#eb89ff" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="#090b1b" d="M0 0H800V360H0Z"/>
+  <path fill="url(#bg)" d="M0 0H800V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H800V360H0Z"/>
+  <g fill="none" stroke="#eb89ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="#251937">
+    <rect x="207" y="110" width="240" height="140" rx="17" transform="rotate(-14 327 180)"/>
+    <rect x="353" y="110" width="240" height="140" rx="17" transform="rotate(14 473 180)"/>
+    <rect x="271" y="89" width="258" height="182" rx="20" fill="#43245e"/>
+    </g>
+    <path d="M382 142V218L444 180Z" fill="white" stroke="white"/>
+    <path stroke-dasharray="7 22" stroke-width="10" d="M293 112H510M293 248H510"/>
+  </g>
+</svg>

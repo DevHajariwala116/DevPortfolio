@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @keyframes road { to { stroke-dashoffset: 38; } }
+    @keyframes pin { 50% { transform: translateY(-12px); } }
+    g > path:first-child { animation: road .7s linear infinite; }
+    svg > g > path:last-of-type, svg > g > circle:last-child { animation: pin 2s ease-in-out infinite; }
+  </style>
+  <defs>
+    <radialGradient id="bg" r="72%">
+      <stop stop-color="#67caff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#090b1b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#67caff" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="#090b1b" d="M0 0H800V360H0Z"/>
+  <path fill="url(#bg)" d="M0 0H800V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H800V360H0Z"/>
+  <g fill="none" stroke="#67caff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-dasharray="5 14" d="M80 229H720"/>
+    <rect x="241" y="100" width="318" height="122" rx="28" fill="#142d54"/>
+    <path d="M244 166H555M297 104V165M356 104V165M415 104V165M474 104V220M520 105V220M249 192H279"/>
+    <g fill="#101327">
+    <circle cx="307" cy="224" r="24"/>
+    <circle cx="431" cy="224" r="24"/>
+    </g>
+    <path d="M612 174Q575 133 575 114A37 37 0 1 1 649 114Q649 133 612 174Z" fill="#1960a0"/>
+    <circle cx="612" cy="114" r="10" fill="white" stroke="none"/>
+  </g>
+</svg>

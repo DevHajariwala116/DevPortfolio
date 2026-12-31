@@ -1,26 +1,37 @@
-# Dev Portfolio — Futuristic 3D
-Python Reflex application. No hand-written JavaScript, database, API token or external image service is needed. Reflex generates browser JavaScript internally. CSS perspective, orbit rings and gradients create the 3D-style visuals; this is not a WebGL/Three.js scene.
+﻿# Dev Portfolio
 
-## Windows (Python 3.11 or 3.12)
-Open PowerShell in this directory:
-```
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-reflex run
-```
-If activation is blocked, use `.venv\Scripts\python.exe -m pip install -r requirements.txt` and `.venv\Scripts\reflex.exe run` instead. First run requires internet to install frontend dependencies. Open http://localhost:3000. Backend default is port 8000.
+The Reflex app serves a home page and one detail page per entry in PROJECTS.
+The browser runs the canvas portrait effect, scroll animations and skill transitions locally.
 
-macOS/Linux: `python3 -m venv .venv`, `source .venv/bin/activate`, then same pip and reflex commands.
+## Run on Windows
+
+From the project root, create a virtual environment if needed and install dependencies.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\reflex.exe run
+```
+
+Open [localhost:3000](http://localhost:3000). Development mode uses port 8000 for the backend.
+For a production preview, stop the development server and run the following command.
+
+```powershell
+.\.venv\Scripts\reflex.exe run --env prod --single-port --frontend-port 3000 --backend-port 3000
+```
+
+Restart the production preview after editing files.
 
 ## Customize
-- `portfolio/data.py`: projects, links, experience, and skills. GitHub links are a verified snapshot, not a live API feed.
-- `portfolio/portfolio.py`: landing page and 8 project routes.
-- `portfolio/build_pixels.py`: generate a face-focused 64×64 pixel avatar from `assets/images/profile.png` by default; run `python portfolio/build_pixels.py [path-to-image]`. It updates `assets/pixels.css`, `portfolio/pixel_data.py`, and `assets/images/pixel-preview.png`.
-- `assets/style.css`: palette, CSS 3D, hover and scroll animations. Scroll reveal depends on browser support; otherwise content stays visible.
-- `assets/resume.pdf`: original supplied resume, including personal contact details. Review/redact before publishing publicly. No LinkedIn URL was supplied, so none is invented.
 
-Company projects link to public InfoElegant case studies; personal descriptions follow the supplied resume and checked repository names. Concept artwork is CSS, not screenshots. The reference Firma site was inaccessible, so this is an original design rather than a reproduction.
+- `portfolio/data.py` holds the summary, skills, experience, projects and contact links.
+- `portfolio/portfolio.py` defines the pages, education, languages, certifications and skill icons.
+- `assets/images/covers/<slug>.svg` supplies the animated cover for each project.
+- `assets/images/profile.png` and `assets/resume.pdf` are the portrait and downloadable résumé.
+- `assets/motion.js` handles the portrait, stacked cards and skills. The stylesheets are registered in `portfolio/portfolio.py`.
 
-## Validation
-Python source syntax and Reflex compilation pass. The browser preview confirms the generated face-focused avatar renders and disperses on hover.
+## Check the build
+
+```powershell
+.\.venv\Scripts\reflex.exe compile --dry
+```

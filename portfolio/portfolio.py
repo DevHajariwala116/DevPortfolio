@@ -1,54 +1,9 @@
-
 import reflex as rx
-from pathlib import Path
 
-from .data import (
-    PROJECTS,
-    SKILLS,
-    EXPERIENCE,
-    GITHUB,
-    EMAIL,
-)
+from .data import EMAIL, EXPERIENCE, GITHUB, LINKEDIN, PHONE, PROJECTS, SKILLS, SUMMARY
 
-# ==========================================
-# PROJECT IMAGES
-# ==========================================
-
-ASSETS_DIR = Path(__file__).resolve().parents[1] / "assets"
-
-PROJECT_IMAGES = {
-    "IDX": "onesaas-idx.svg",
-    "LEGACY": "onesaas-legacy.svg",
-    "SYNC": "ticketsync.svg",
-    "AI": "bus-booking.svg",
-    "VISION": "traffic.svg",
-    "MOVIES": "movies.svg",
-    "PY": "python.svg",
-    "ML": "codsoft.svg",
-}
-
-
-def get_project_image(p):
-
-    filename = PROJECT_IMAGES.get(
-        str(p[7]).strip().upper(),
-        f"{p[0]}.jpg",
-    )
-
-    image_file = ASSETS_DIR / "images" / filename
-
-    if image_file.is_file():
-        return f"/images/{filename}"
-
-    return None
-
-
-# ==========================================
-# COMMON LINK COMPONENT
-# ==========================================
 
 def link(label, href, cls="text-link", external=False):
-
     return rx.link(
         label,
         href=href,
@@ -57,18 +12,19 @@ def link(label, href, cls="text-link", external=False):
     )
 
 
-# ==========================================
-# NAVBAR
-# ==========================================
-
 def nav():
-
     return rx.box(
-
-        link("Dev Hajariwala", "/", "logo"),
-
+        link("Dev", "/#top", "logo"),
+        rx.el.nav(
+            *[link(label, "/#" + anchor) for label, anchor in (
+                ("Home", "top"), ("Skills", "skills"), ("About", "about"),
+                ("Projects", "work"), ("Contact", "contact"),
+            )],
+            class_name="navlinks",
+        ),
         rx.box(
-            link("GitHub", GITHUB, "nav-tool", True),
+            link("GitHub ↗", GITHUB, "nav-tool github-nav", True),
+            link("LinkedIn ↗", LINKEDIN, "nav-tool", True),
             rx.dialog.root(
                 rx.dialog.trigger(
                     rx.el.button(
@@ -81,9 +37,14 @@ def nav():
                 ),
                 rx.dialog.content(
                     rx.box(
-                        rx.dialog.title("Menu", class_name="visually-hidden"),
+                        rx.dialog.title("Menu", class_name="menu-title"),
                         rx.dialog.close(
-                            rx.el.button("Close", type="button", class_name="pill menu-button"),
+                            rx.el.button(
+                                rx.icon("x", size=21, aria_hidden=True),
+                                aria_label="Close menu",
+                                type="button",
+                                class_name="menu-dismiss",
+                            ),
                             as_child=True,
                         ),
                         class_name="overlay-header",
@@ -91,12 +52,28 @@ def nav():
                     rx.dialog.description("Portfolio sections", class_name="visually-hidden"),
                     rx.el.nav(
                         *[
-                            rx.dialog.close(link(label, destination, "menu-link"), as_child=True)
-                            for label, destination in (
-                                ("Home", "/#top"), ("About", "/#about"),
-                                ("Skills", "/#skills"), ("Projects", "/#work"),
-                                ("Contact", "/#contact"), ("GitHub", GITHUB),
+                            rx.dialog.close(
+                                rx.link(
+                                    rx.icon(icon, size=19, aria_hidden=True),
+                                    label,
+                                    rx.icon("arrow-up-right" if external else "arrow-right",
+                                            size=18, aria_hidden=True),
+                                    href=destination,
+                                    is_external=external,
+                                    class_name="menu-link",
+                                    style={"--order": str(index)},
+                                ),
+                                as_child=True,
                             )
+                            for index, (label, destination, icon, external) in enumerate((
+                                ("Home", "/#top", "house", False),
+                                ("Skills", "/#skills", "code", False),
+                                ("About", "/#about", "user", False),
+                                ("Projects", "/#work", "layers", False),
+                                ("Contact", "/#contact", "mail", False),
+                                ("LinkedIn", LINKEDIN, "briefcase", True),
+                                ("GitHub", GITHUB, "git-branch", True),
+                            ))
                         ],
                         aria_label="Portfolio sections",
                         class_name="menu-links",
@@ -106,739 +83,337 @@ def nav():
             ),
             class_name="nav-tools",
         ),
-
         class_name="nav",
     )
 
 
-# ==========================================
-# 3D PIXEL AVATAR
-# ==========================================
-
-def orbital():
+def code_preview():
+    lines = (
+        'name = "Dev Hajariwala"',
+        'role = "Full Stack Developer"',
+        'print(f"{name} · {role}")',
+    )
     return rx.box(
-        rx.box(
-            rx.box(class_name="avatar-floor"),
-
-            rx.image(
-                src="/images/pixel-preview.png",
-                alt="Pixel-art portrait of Dev Hajariwala",
-                class_name="pixel-face",
-            ),
-
-            rx.box(
-                *[
-                    rx.box(class_name="pixel-spark")
-                    for _ in range(12)
-                ],
-                class_name="pixel-sparks",
-                aria_hidden=True,
-            ),
-
-            class_name="orb pixel-stage",
-        ),
-
-        class_name="hero-visual",
+        rx.box(rx.el.span(), "profile.py", class_name="editor-bar"),
+        *[
+            rx.el.code(
+                line,
+                style={"--chars": str(len(line))},
+            )
+            for line in lines
+        ],
+        rx.el.samp("Dev Hajariwala · Full Stack Developer"),
+        class_name="code-preview",
+        aria_hidden=True,
     )
 
-# ==========================================
-# SECTION HEADING
-# ==========================================
-
-def heading(kicker, title):
-
-    return rx.box(
-
-        rx.text(
-            kicker,
-            class_name="eyebrow",
-        ),
-
-        rx.heading(
-            title,
-            class_name="section-title",
-        ),
-    )
-
-
-# ==========================================
-# HERO SECTION
-# ==========================================
 
 def hero():
-
     return rx.box(
-
         rx.box(
-
             rx.text(
-                "Hi, I am",
+                "Software Engineer | Full Stack Developer",
                 class_name="eyebrow",
             ),
-
             rx.heading(
-
-                "Dev",
-
+                "Dev ",
                 rx.text(
                     "Hajariwala",
                     as_="span",
                     class_name="gradient",
                 ),
-
                 class_name="hero-title",
             ),
-
             rx.text(
-                "A Full Stack Web Developer",
+                "Gandhinagar, Gujarat",
                 class_name="intro",
             ),
-
             rx.box(
-
+                link(
+                    "View projects ↗",
+                    "#work",
+                    "primary",
+                ),
                 link(
                     "Resume",
                     "/resume.pdf",
-                    "primary",
+                    "pill",
                     True,
                 ),
-
-                link(
-                    "Hire me",
-                    "#contact",
-                    "pill",
-                ),
-
                 class_name="actions",
             ),
-
             class_name="hero-copy",
         ),
-
-        orbital(),
-
-        rx.link(
-            rx.box(aria_hidden=True),
-            href="#skills",
-            aria_label="Scroll to tech stack",
-            class_name="hero-scroll",
+        rx.box(
+            rx.el.canvas(id="particle-knot", aria_hidden=True),
+            rx.box(
+                rx.image(
+                    src="/images/profile.png",
+                    alt="Dev Hajariwala",
+                    class_name="portrait-photo",
+                ),
+                class_name="portrait-frame",
+            ),
+            code_preview(),
+            class_name="sculpture",
         ),
-
+        rx.script(src="/motion.js"),
         class_name="hero",
     )
 
 
-# ==========================================
-# ANIMATED PROJECT VISUAL
-# ==========================================
-
-def visual(p, i):
-
-    image_path = get_project_image(p)
-
-    if image_path:
-
-        artwork = rx.image(
-            src=image_path,
-            alt=f"{p[1]} project cover",
-            class_name="project-image",
-            loading="lazy",
-        )
-
-    else:
-
-        # Fallback if image is not available
-
-        artwork = rx.box(
-
-            rx.box(
-                class_name="art-grid",
-            ),
-
-            rx.box(
-                class_name="art-orbit",
-            ),
-
-            rx.text(
-                p[7],
-                class_name="art-word",
-            ),
-
-            class_name="project-fallback",
-        )
-
+def visual(p):
     return rx.box(
-
-        artwork,
-
-        # Gradient overlay
-        rx.box(
-            class_name="project-overlay",
-        ),
-
-        # Animated background grid
-        rx.box(
-            class_name="project-image-grid",
-        ),
-
-        # Cinematic shine effect
-        rx.box(
-            class_name="project-shine",
-        ),
-
-        # Project category
-        rx.box(
-            p[7],
-            class_name="project-badge",
-        ),
-
-        # Project number
-        rx.box(
-            f"{i + 1:02d} / SYSTEM",
-            class_name="project-number",
-        ),
-
-        # Floating arrow
-        rx.box(
-            "↗",
-            class_name="project-arrow",
-        ),
-
-        class_name=f"art project-visual art{i % 4}",
+        rx.image(src=f"/images/covers/{p['slug']}.svg", alt="", class_name="cover-art"),
+        class_name="project-visual",
+        aria_hidden=True,
     )
 
 
-# ==========================================
-# ANIMATED PROJECT CARD
-# ==========================================
+def source_links(p):
+    if "repo" not in p:
+        return []
+    return [link("View on GitHub ↗", f"{GITHUB}/{p['repo']}", "pill", True)]
+
 
 def card(p, i):
-
-    project_url = "/work/" + p[0]
-    return rx.dialog.root(
-        rx.dialog.trigger(
-            rx.el.button(
-                visual(p, i),
-                rx.box(
-                    rx.text(p[1], as_="span", class_name="card-title"),
-                    rx.text(p[2], as_="span", class_name="preview-category"),
-                    class_name="card-body",
-                ),
-                type="button",
-                class_name="project-card animated-project",
-                style={"--card-delay": f"{i * 0.12}s"},
-            ),
-            as_child=True,
+    return rx.el.a(
+        visual(p),
+        rx.box(
+            rx.text(f"{i + 1:02} / {len(PROJECTS):02}   ↗", as_="span", class_name="card-index"),
+            rx.text(p["title"], as_="span", class_name="card-title"),
+            rx.text(p["role"], as_="span", class_name="preview-category"),
+            class_name="card-body",
         ),
-        rx.dialog.content(
-            rx.box(
-                rx.dialog.title(p[1]),
-                rx.dialog.close(
-                    rx.el.button("Close", type="button", class_name="pill menu-button"),
-                    as_child=True,
-                ),
-                class_name="overlay-header",
-            ),
-            rx.dialog.description(p[3]),
-            visual(p, i),
-            rx.text(p[5], class_name="muted"),
-            rx.box(
-                *[rx.text(tech.strip(), class_name="chip") for tech in p[4].split(",")],
-                class_name="chips",
-            ),
-            link("Full project details", project_url, "primary"),
-            class_name="portfolio-overlay project-preview",
-        ),
+        href="/work/" + p["slug"],
+        class_name="project-card",
     )
 
-
-
-# ==========================================
-# PROJECTS SECTION
-# ==========================================
-
 def projects_section():
-
     return rx.box(
-
+        rx.heading("Key Projects", class_name="section-title"),
         rx.box(
-
-            rx.heading("Projects", class_name="section-title"),
-
-            class_name="section-head",
-        ),
-
-        rx.box(
-
             *[
-                card(p, i)
+                rx.box(
+                    card(p, i),
+                    class_name="deck-slot",
+                    style={"--index": str(i)},
+                )
                 for i, p in enumerate(PROJECTS)
             ],
-
             class_name="project-grid",
         ),
-
         id="work",
-
         class_name="section portfolio-projects",
     )
 
 
-# ==========================================
-# STATISTICS
-# ==========================================
-
-def statistics():
-
-    stats_data = [
-
-        ("1+", "Years of experience"),
-
-        ("4+", "Full-stack applications"),
-
-        ("25%", "Query/system performance improvement"),
-
-        ("8.49", "B.E. CGPA / 10"),
-    ]
-
-    return rx.box(
-
-        *[
-            rx.box(
-
-                rx.heading(
-                    value,
-                    class_name="stat-number",
-                ),
-
-                rx.text(
-                    label,
-                    class_name="muted",
-                ),
-
-                class_name="stat",
-            )
-
-            for value, label in stats_data
-        ],
-
-        class_name="stats",
-    )
-
-
-# ==========================================
-# EXPERIENCE SECTION
-# ==========================================
-
 def experience_section():
-
     return rx.box(
-
         *[
             rx.box(
-
-                rx.text(
-                    date,
-                    class_name="eyebrow",
-                ),
-
                 rx.box(
-
-                    rx.heading(
-                        title,
-                        size="5",
+                    rx.text(date, class_name="eyebrow"),
+                    rx.box(
+                        rx.heading(title, size="5"),
+                        rx.text(company, class_name="action"),
+                        *[rx.text(point, class_name="muted") for point in summary],
                     ),
-
-                    rx.text(
-                        company,
-                        class_name="action",
-                    ),
-
-                    rx.text(
-                        summary,
-                        class_name="muted",
-                    ),
+                    class_name="timeline",
                 ),
-
-                class_name="timeline",
+                class_name="deck-slot",
+                style={"--index": str(index)},
             )
-
-            for date, title, company, summary
-            in EXPERIENCE
+            for index, (date, title, company, summary) in enumerate(EXPERIENCE)
         ],
+        class_name="career-track",
     )
 
-
-# ==========================================
-# SKILLS SECTION
-# ==========================================
 
 def skills_section():
-
-    keys = [
-        (category, skill)
-        for category, skills in SKILLS.items()
-        for skill in skills
-    ]
-    key_labels = {
-        "Angular": "A", "React": "⚛", "TypeScript": "TS", "Next.js": "N",
-        "Tailwind CSS": "TW", "C#": "C#", ".NET Core": "NET", "Python": "Py",
-        "Spring Boot": "SB", "REST APIs": "API", "SQL Server": "SQL",
-        "PostgreSQL": "Pg", "MongoDB": "MDB", "SQLite": "SL",
-        "DynamoDB": "DDB", "AWS Lambda": "λ", "S3": "S3",
-        "Docker": "DK", "Kafka": "K", "MCP": "MCP", "ChatGPT API": "AI",
+    skill_icons = {
+        ".NET Core": "layers", "C#": "hash", "ASP.NET Core Web API": "server",
+        "Angular": "triangle", "React": "atom", "Python": "terminal",
+        "TypeScript": "file-code", "JavaScript": "braces", "Java": "coffee",
+        "HTML5": "code", "CSS3": "palette",
+        "AWS (Lambda, S3, DynamoDB)": "cloud", "Docker": "container",
+        "Apache Kafka": "workflow", "Microservices": "boxes", "RESTful APIs": "network",
+        "Next.js": "globe", "Spring Boot": "leaf", "FastAPI": "zap",
+        "Microsoft SQL Server": "server", "PostgreSQL": "database", "MongoDB": "leaf",
+        "MySQL": "table", "Azure Cosmos DB": "orbit", "SQLite": "hard-drive",
+        "Git": "git-branch", "Bitbucket": "git-merge", "Postman": "send",
+        "Model Context Protocol (MCP)": "plug", "ChatGPT API": "bot",
+        "Agile/Scrum": "repeat", "Tailwind CSS": "wind", "Bootstrap": "layout-grid",
     }
     return rx.box(
-        rx.heading("Tech Stack", class_name="section-title"),
-        rx.text("Press a key to explore", class_name="muted"),
+        rx.heading("Technical Skills", class_name="section-title"),
         rx.tabs.root(
-            rx.box(
-                rx.box(
-                    rx.text("Explore my skills", class_name="stack-skill"),
-                    rx.text("Pick a key", class_name="muted"),
-                    class_name="stack-placeholder",
-                ),
-                *[
-                    rx.tabs.content(
-                        rx.text(skill, class_name="stack-skill"),
-                        rx.text(category, class_name="muted"),
-                        value=skill,
-                    )
-                    for category, skill in keys
-                ],
-                aria_live="polite",
-                class_name="stack-readout",
-            ),
             rx.tabs.list(
                 *[
-                    rx.tabs.trigger(
-                        key_labels.get(skill, skill),
-                        value=skill,
-                        title=skill,
-                        aria_label=skill,
-                        class_name=f"stack-key stack-key-{index % 6}",
-                    )
-                    for index, (_, skill) in enumerate(keys)
+                    rx.tabs.trigger(category, value=category, class_name="tech-tab")
+                    for category in SKILLS
                 ],
-                class_name="stack-keys",
+                aria_label="Technology categories",
+                class_name="tech-picker",
             ),
-            default_value="",
-            class_name="stack-browser",
+            *[
+                rx.tabs.content(
+                    *[
+                        rx.box(
+                            rx.icon(skill_icons[skill], size=24, aria_hidden=True),
+                            rx.text(skill),
+                            class_name="tech-tile",
+                        )
+                        for skill in skills
+                    ],
+                    value=category,
+                    class_name="tech-grid",
+                )
+                for category, skills in SKILLS.items()
+            ],
+            default_value=next(iter(SKILLS)),
+            class_name="tech-browser",
         ),
         id="skills",
-        class_name="section stack-section",
+        class_name="section tech-section",
     )
 
-
-# ==========================================
-# EDUCATION SECTION
-# ==========================================
 
 def education_section():
-
     return rx.box(
-
-        rx.heading(
-            "Education",
-            class_name="subhead",
-        ),
-
+        rx.heading("Education", class_name="section-title"),
         rx.box(
-
-            rx.heading(
-                "Bachelor of Engineering",
-                size="5",
-            ),
-
-            rx.text(
-                "Computer Engineering",
-                class_name="action",
-            ),
-
-            rx.text(
-                "LDRP Institute of Technology and Research",
-                class_name="muted",
-            ),
-
-            rx.text(
-                "August 2022 – April 2026",
-                class_name="muted",
-            ),
-
-            rx.text(
-                "CGPA: 8.49 / 10.0",
-                class_name="eyebrow",
-            ),
-
-            class_name="skill",
+            rx.heading("Bachelor of Engineering (B.E.) in Computer Engineering", size="5"),
+            rx.text("LDRP Institute of Technology and Research (LDRP-ITR), Gandhinagar", class_name="action"),
+            rx.text("August 2022 – April 2026", class_name="muted"),
+            rx.text("CGPA: 8.49 / 10.0", class_name="eyebrow"),
+            class_name="skill degree-card",
         ),
+        rx.heading("Certifications & Languages", class_name="section-title"),
+        rx.box(
+            rx.text("NPTEL – Python for Data Science", class_name="action"),
+            rx.text("Google – Fundamentals of Digital Marketing", class_name="action"),
+            rx.text("English (Professional), Hindi (Fluent), Gujarati (Native)", class_name="muted"),
+            class_name="skill credentials-card",
+        ),
+        class_name="qualifications",
     )
 
 
-# ==========================================
-# ABOUT SECTION
-# ==========================================
-
 def about_section():
-
     return rx.box(
-
-        rx.heading("Experience", class_name="section-title"),
-
-        rx.text(
-            "Full-stack software engineer based in Gandhinagar, Gujarat.",
-            class_name="about-summary muted",
-        ),
-
+        rx.heading("Professional Experience", class_name="section-title"),
         rx.box(experience_section(), education_section(), class_name="experience-content"),
-
         id="about",
-
         class_name="section portfolio-about",
     )
 
 
-# ==========================================
-# CONTACT SECTION
-# ==========================================
-
 def contact_section():
-
     return rx.box(
-        rx.heading("Let's work together", class_name="section-title"),
+        rx.heading("Contact", class_name="section-title"),
         rx.box(
-            rx.el.form(
-                rx.heading("Contact Form", class_name="contact-form-title"),
-                rx.text("Open your email app to send your message.", class_name="muted"),
-                rx.el.label(
-                    "Full name",
-                    rx.el.input(name="Name", placeholder="Your name", auto_complete="name", required=True),
-                ),
-                rx.el.label(
-                    "Email address",
-                    rx.el.input(name="Email", type="email", placeholder="you@example.com", auto_complete="email", required=True),
-                ),
-                rx.el.label(
-                    "Your message",
-                    rx.el.textarea(name="Message", placeholder="How can I help?", required=True, rows="5"),
-                    class_name="contact-message",
-                ),
-                rx.el.button("Open email draft", type="submit", class_name="primary"),
-                action=f"mailto:{EMAIL}",
-                method="post",
-                enc_type="text/plain",
-                class_name="contact-form",
-            ),
-            orbital(),
-            class_name="contact-layout",
+            link(EMAIL, f"mailto:{EMAIL}"),
+            link(PHONE, "tel:" + PHONE.replace(" ", "")),
+            link("LinkedIn ↗", LINKEDIN, "primary", True),
+            link("GitHub ↗", GITHUB, "primary", True),
+            class_name="resume-contact",
         ),
         id="contact",
         class_name="section portfolio-contact",
     )
 
 
-# ==========================================
-# FOOTER
-# ==========================================
-
 def footer():
-
     return rx.box(
-
-        rx.text(
-            "© 2026 Dev Hajariwala",
-        ),
-
-        rx.text(
-            "Built with Python & Reflex",
-        ),
-
-        link(
-            "Back to top ↑",
-            "#top",
-        ),
-
+        rx.text("Dev Hajariwala"),
+        link("Back to top ↑", "#top"),
         class_name="footer",
     )
 
 
-# ==========================================
-# HOME PAGE
-# ==========================================
-
 def home():
-
     return rx.box(
-
         nav(),
-
         hero(),
-
-        skills_section(),
-
         rx.box(
             rx.box(
-                rx.box(
-                    *[
-                        rx.box(class_name=f"stack-key stack-key-{index % 6}")
-                        for index in range(sum(map(len, SKILLS.values())))
-                    ],
-                    class_name="stack-keys",
-                ),
-                class_name="stack-browser background-board",
-                aria_hidden=True,
+                rx.heading("Professional Summary", class_name="section-title"),
+                rx.text(SUMMARY, class_name="intro"),
+                class_name="section resume-summary",
             ),
+            skills_section(),
             about_section(),
             projects_section(),
             contact_section(),
-            class_name="portfolio-scenes",
+            footer(),
+            class_name="portfolio-scroll-stage",
         ),
-
-        footer(),
-
         id="top",
-
         class_name="site portfolio-home",
     )
 
 
-# ==========================================
-# PROJECT DETAIL PAGE
-# ==========================================
-
 def detail(p, i):
-
     def page():
-
-        next_project = PROJECTS[
-            (i + 1) % len(PROJECTS)
-        ]
-
+        previous = PROJECTS[i - 1]
+        following = PROJECTS[(i + 1) % len(PROJECTS)]
         return rx.box(
-
             nav(),
-
             rx.box(
-
-                link(
-                    "← All projects",
-                    "/#work",
-                ),
-
-                rx.text(
-                    p[2],
-                    class_name="eyebrow",
-                ),
-
-                rx.heading(
-                    p[1],
-                    class_name="detail-title",
-                ),
-
-                rx.text(
-                    p[3],
-                    class_name="intro",
-                ),
-
-                # Project cover image
-                visual(p, i),
-
-                rx.heading(
-                    "Overview & contributions",
-                    class_name="subhead",
-                ),
-
-                rx.text(
-                    p[5],
-                    class_name="intro",
-                ),
-
-                rx.heading(
-                    "Technology",
-                    class_name="subhead",
-                ),
-
                 rx.box(
-
+                    link("← All projects", "/#work"),
+                    rx.text(f"{i + 1:02} / {len(PROJECTS):02}"),
+                    class_name="case-index",
+                ),
+                rx.text(p["role"], class_name="eyebrow"),
+                rx.heading(p["title"], as_="h1", class_name="detail-title"),
+                rx.text(p["points"][0], class_name="intro"),
+                visual(p),
+                rx.box(
+                    rx.heading("Project overview", class_name="subhead"),
+                    *[rx.text(point, class_name="intro") for point in p["points"][1:]],
+                    *source_links(p),
+                    class_name="case-summary",
+                ),
+                rx.box(
+                    rx.heading("Technology", class_name="subhead"),
+                    rx.box(
+                        *[
+                            rx.text(tech.strip(), class_name="chip", style={"--order": str(index)})
+                            for index, tech in enumerate(p["tech"].split(","))
+                        ],
+                        class_name="chips",
+                    ),
+                    class_name="case-stack",
+                ),
+                rx.el.nav(
                     *[
-                        rx.text(
-                            technology.strip(),
-                            class_name="chip",
+                        rx.link(
+                            rx.el.span(label, class_name="eyebrow"),
+                            rx.el.span(project["title"], class_name="next-link"),
+                            href="/work/" + project["slug"],
                         )
-
-                        for technology in p[4].split(",")
+                        for label, project in (("← Previous", previous), ("Next →", following))
                     ],
-
-                    class_name="chips",
-                ),
-
-                (
-                    link(
-                        "Visit official project ↗"
-                        if i < 2
-                        else "View repository ↗",
-
-                        p[6],
-
-                        "primary",
-
-                        True,
-                    )
-
-                    if p[6]
-
-                    else rx.text(
-                        "No public project link supplied.",
-                        class_name="muted",
-                    )
-                ),
-
-                rx.text(
-                    "Project cover artwork may be illustrative.",
-                    class_name="muted",
-                ),
-
-                rx.box(
-
-                    rx.text(
-                        "NEXT PROJECT",
-                        class_name="eyebrow",
-                    ),
-
-                    link(
-                        next_project[1] + " ↗",
-
-                        "/work/" + next_project[0],
-
-                        "next-link",
-                    ),
-
+                    aria_label="Browse projects",
                     class_name="next",
                 ),
-
                 class_name="section detail",
             ),
-
             footer(),
-
             id="top",
-
-            class_name="site",
+            class_name="site case-page",
         )
-
     return page
 
-
-# ==========================================
-# REFLEX APP CONFIGURATION
-# ==========================================
 
 app = rx.App(
     stylesheets=[
         "/style.css",
         "/projects.css",
-        "/pixels.css",
         "/studio.css",
+        "/motion.css",
     ],
     theme=rx.theme(
         appearance="dark",
@@ -847,38 +422,18 @@ app = rx.App(
 )
 
 
-# ==========================================
-# HOME PAGE ROUTE
-# ==========================================
-
 app.add_page(
-
     home,
-
     route="/",
-
     title="Dev Hajariwala | Software Engineer",
-
-    description=(
-        "Dev Hajariwala — Full Stack Developer "
-        "and Software Engineer based in India."
-    ),
+    description=SUMMARY,
 )
 
 
-# ==========================================
-# PROJECT DETAIL ROUTES
-# ==========================================
-
 for i, p in enumerate(PROJECTS):
-
     app.add_page(
-
         detail(p, i),
-
-        route="/work/" + p[0],
-
-        title=p[1] + " | Dev Hajariwala",
-
-        description=p[3],
+        route="/work/" + p["slug"],
+        title=p["title"] + " | Dev Hajariwala",
+        description=p["points"][0],
     )

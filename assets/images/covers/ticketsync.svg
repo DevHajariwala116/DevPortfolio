@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @keyframes validate { 0%,30% { stroke-dashoffset: 160; } 55%,95% { stroke-dashoffset: 0; } 100% { opacity: 0; } }
+    @keyframes scan { 0%,50%,100% { opacity: 0; } 10% { opacity: 1; transform: translateY(0); } 40% { opacity: 1; transform: translateY(100px); } }
+    g g path:nth-of-type(3) { stroke-dasharray: 160; animation: validate 4s infinite; }
+    .scanner { animation: scan 4s infinite; }
+  </style>
+  <defs>
+    <radialGradient id="bg" r="72%">
+      <stop stop-color="#ff9d75" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#090b1b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ff9d75" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="#090b1b" d="M0 0H800V360H0Z"/>
+  <path fill="url(#bg)" d="M0 0H800V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H800V360H0Z"/>
+  <g fill="none" stroke="#ff9d75" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-10 400 180)">
+    <path fill="#371e34" d="M245 85H555V150A30 30 0 0 0 555 210V275H245V210A30 30 0 0 0 245 150Z"/>
+    <path stroke-dasharray="6 14" d="M450 95V265"/>
+    <path d="M300 180L335 213 399 146" stroke="white" stroke-width="13"/>
+    <path stroke-width="4" d="M480 133V230 M490 133V230 M509 133V230 M525 133V230"/>
+    <path stroke-width="10" d="M500 133V230"/>
+    <path class="scanner" d="M466 131H538" opacity="0" stroke="#ffef9a" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

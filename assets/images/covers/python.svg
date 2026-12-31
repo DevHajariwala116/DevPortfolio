@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360">
+  <style media="(prefers-reduced-motion: no-preference)">
+    @keyframes complete {
+      0%,12% { stroke-dashoffset: 48; opacity: 0; }
+      13% { opacity: 1; }
+      26%,75% { stroke-dashoffset: 0; opacity: 1; }
+      84%,100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    g g path:first-child { stroke-dasharray: 48; animation: complete 5s infinite both; }
+    g g:nth-of-type(2) path:first-child { animation-delay: .55s; }
+    g g:nth-of-type(3) path:first-child { animation-delay: 1.1s; }
+  </style>
+  <defs>
+    <radialGradient id="bg" r="72%">
+      <stop stop-color="#b4a0ff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#090b1b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#b4a0ff" opacity=".22"/>
+    </pattern>
+  </defs>
+  <path fill="#090b1b" d="M0 0H800V360H0Z"/>
+  <path fill="url(#bg)" d="M0 0H800V360H0Z"/>
+  <path fill="url(#dots)" d="M0 0H800V360H0Z"/>
+  <g fill="none" stroke="#b4a0ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="239" y="75" width="322" height="210" rx="22" fill="#231e46"/>
+    <path d="M241 117H556M263 97H264M285 97H286M307 97H308"/>
+    <g transform="translate(281 151)">
+    <path d="M0 0L9 9 26-10" stroke="#61efd7"/>
+    <path d="M52 0H225" stroke-width="11" stroke="white" opacity=".8"/>
+    </g>
+    <g transform="translate(281 198)">
+    <path d="M0 0L9 9 26-10" stroke="#61efd7"/>
+    <path d="M52 0H164" stroke-width="11" stroke="white" opacity=".8"/>
+    </g>
+    <g transform="translate(281 245)">
+    <path d="M0 0L9 9 26-10" stroke="#b4a0ff"/>
+    <path d="M52 0H194" stroke-width="11" stroke="white" opacity=".8"/>
+    </g>
+  </g>
+</svg>
